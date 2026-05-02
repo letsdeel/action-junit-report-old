@@ -2,6 +2,7 @@ import * as core from '@actions/core'
 // eslint-disable-next-line import/extensions
 import {SummaryTableRow} from '@actions/core/lib/summary.js'
 import {ActualTestResult, TestResult} from './testParser.js'
+import {escapeHtml} from './utils.js'
 
 export function buildSummaryTables(
   testResults: TestResult[],
@@ -65,7 +66,7 @@ export function buildSummaryTables(
 
   for (const testResult of testResults) {
     table.push([
-      `${testResult.checkName}`,
+      `${escapeHtml(testResult.checkName)}`,
       includeEmptyInSummary || testResult.totalCount > 0 ? `${testResult.totalCount} ran` : ``,
       includeEmptyInSummary || testResult.passed > 0 ? `${testResult.passed} ${passedIcon}` : ``,
       includeEmptyInSummary || testResult.skipped > 0 ? `${testResult.skipped} ${skippedIcon}` : ``,
@@ -87,11 +88,11 @@ export function buildSummaryTables(
       }
     } else {
       if (detailedSummary) {
-        detailsTable.push([{data: `<strong>${testResult.checkName}</strong>`, colspan: '2'}])
+        detailsTable.push([{data: `<strong>${escapeHtml(testResult.checkName)}</strong>`, colspan: '2'}])
         if (!groupSuite) {
           for (const annotation of annotations) {
             detailsTable.push([
-              `${annotation.title}`,
+              `${escapeHtml(annotation.title)}`,
               `${
                 annotation.status === 'success'
                   ? passedDetailIcon
@@ -111,9 +112,9 @@ export function buildSummaryTables(
       if (flakySummary) {
         const flakyAnnotations = annotations.filter(annotation => annotation.retries > 0)
         if (flakyAnnotations.length > 0) {
-          flakyTable.push([{data: `<strong>${testResult.checkName}</strong>`, colspan: '2'}])
+          flakyTable.push([{data: `<strong>${escapeHtml(testResult.checkName)}</strong>`, colspan: '2'}])
           for (const annotation of flakyAnnotations) {
-            flakyTable.push([`${annotation.title}`, `${annotation.retries}`])
+            flakyTable.push([`${escapeHtml(annotation.title)}`, `${annotation.retries}`])
           }
         }
       }
@@ -133,10 +134,10 @@ function appendDetailsTable(
     annotation => includePassed || annotation.annotation_level !== 'notice'
   )
   if (annotations.length > 0) {
-    detailsTable.push([{data: `<em>${testResult.name}</em>`, colspan: '2'}])
+    detailsTable.push([{data: `<em>${escapeHtml(testResult.name)}</em>`, colspan: '2'}])
     for (const annotation of annotations) {
       detailsTable.push([
-        `${annotation.title}`,
+        `${escapeHtml(annotation.title)}`,
         `${
           annotation.status === 'success'
             ? passedDetailIcon

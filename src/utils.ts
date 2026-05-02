@@ -111,6 +111,15 @@ function wrap(tag: string, content: string | null, attrs: {[attribute: string]: 
   return `<${tag}${htmlAttrs}>${content}</${tag}>`
 }
 
+export function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 /**
  * Removes a specified prefix from the beginning of a string.
  *

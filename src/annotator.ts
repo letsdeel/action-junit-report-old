@@ -143,7 +143,9 @@ export async function attachSummary(
 }
 
 export function buildCommentIdentifier(checkName: string[]): string {
-  return `<!-- Summary comment for ${JSON.stringify(checkName)} by mikepenz/action-junit-report -->`
+  // Escape '-->' to prevent premature HTML comment termination
+  const safeCheckName = JSON.stringify(checkName).replace(/-->/g, '--\\>')
+  return `<!-- Summary comment for ${safeCheckName} by mikepenz/action-junit-report -->`
 }
 
 export async function attachComment(
